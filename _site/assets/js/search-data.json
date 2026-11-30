@@ -83,110 +83,110 @@
     
     "relUrl": "/getting_started/bqInsightsDesktop.html#support"
   },"12": {
-    "doc": "Commmand Line Tool",
-    "title": "Workflow",
-    "content": "--- config: theme: neutral layout: elk --- graph TD download([Install bqconnect CLI]) --&gt; data(Creat input folder in your workspace) data --&gt; run((Run command in terminal)) run --&gt; output[Processing] output --&gt; csv[Raw Data in CSV] output --&gt; quality[Quality Report in HTML] output --&gt; log[Log] output --&gt; outlier[Outlier Report in HTML] output --&gt; table[Outlier Table in HTML] . ",
-    "url": "/cookbook/bqconnectcli.html#workflow",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#workflow"
-  },"13": {
-    "doc": "Commmand Line Tool",
-    "title": "Install",
-    "content": "pip install openbq . ",
-    "url": "/cookbook/bqconnectcli.html#install",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#install"
-  },"14": {
-    "doc": "Commmand Line Tool",
-    "title": "Use Cases",
-    "content": "Validate Installation or Benchmarking . To validate your setup or benchmark your machine: . openbq --benchmark # you can specify modality (face, iris, finger) just like regular run too. openbq -B -M fingerprint # benchmark fingerprint analysis. openbq -B -M face -E ofiq # benchmark face analysis with OFIQ engine. Analyze Iris Images . If all the iris images are organised under the ‘data/input’ folder, the tool can be run in iris mode with the following command: . openbq --input data/input/ --mode iris . Match Filename Pattern . Should the fingerprint files follow a naming convention containing the text ‘finger’, such as finger_1.jpg or X_finger.png, they can be located and analysed using: . openbq --input data/input/ --mode iris --filename \"*FINGER*\" . Match Specific File Formats . If the input folder contains files in various formats and you want to focus on specific formats, the files can be identified and processed with this command: . openbq --input data/input/ --mode iris --type \"jp2,bmp\" . Pre-processing before Analyzing . Before initiating the fingerprint scanning process, the file format may need to be converted. Use the following command to convert files of JP2 and JPEG to PNG (the default target format): . openbq --input data/input/ --mode fingerprint --convert \"jp2,jpeg\" . If there is specific requirement for the file format, the following command can be used to specify the target format, for example, WSQ: . All the pre-processing processes are temporary only for the following analysis task, it will not modify the input file, and won’t be kept after the analysis. openbq --input data/input/ --mode fingerprint --target wsq . Find Outliers using Filter . When a filter is applied, there is going to be 2 extra outputs, a quality report on the outliers filtered and a page for you to view these samples. Get output of finderprint samples with NFIQ2 score larger than 60: . openbq --input data/input/ --mode finger --query \"NFIQ2&gt;60\" . Provide output CSV from previous run and apply filter: . openbq --mode filter --input data/output.csv --query \"NFIQ2&lt;40\" . Selected columns and apply filter query to them: . openbq --mode filter --input data/output.csv --columns \"NFIQ2,edge_std\" --query \"NFIQ2&lt;40\" . Note: If there is any space along the filepath, wrap it with double quotes and escape the space. Please refer to the example below: . e.g. input folder is data/iris folder/ . openbq --input \"data/iris\\ folder/\" --mode iris . Select Alternative Face Analysis Engines . Currently, OpenBQ support 3 analysis engines for face modality: . | OBQE (native Biometix) | OFIQ (by BSI) | BIQT (by MITRE) | . openbq --mode face --input data/input/ --engine ofiq . Fusion Engine Mode . Specify fusion as the engine will give you combined output from both BQAT and OFIQ: . openbq --mode face --input data/input/ --engine fusion . You may combine more than one engine using code below: . | Engine | Code | . | OBQE | 4 (100) | . | OFIQ | 2 (010) | . | BIQT | 1 (001) | . Enable OBQE and OFIQ: . openbq --mode face --input data/input/ --engine fusion --fusion 6 . All 3 engines: . openbq --mode face --input data/input/ --engine fusion --fusion 7 . Preprocessing Mode . You can feed a dataset to openbq and preprocess the images for later analysis. The following example shows how you can send the folder data/input/ in, and: . | Convert the images to PNG format | Convert color mode to RGB | Resize the images by percentage (30% in this case) | . openbq -M preprocess -I data/input/ --config png,0.3,rgb . And of course you could configured it to do single preprocess at a time. # convert images to BMP openbq -M preprocess -I data/input/ --config bmp # convert images to grayscale openbq -M preprocess -I data/input/ --config grayscale # resize images by width (300px in this case, height will be inferred accordingly, aspect ratio maintained) openbq -M preprocess -I data/input/ --config 300 . In terms of resizing configuration, number smaller than 10 will be treated as percentage/magnification, for instance, 3.7 will be 370%, while 128, which is greater than 10, will be 128 in width. Miscellaneous . Enable reporting to get a EDA report and preview page along with the raw CSV output: . openbq --input data/input/ --mode iris --report . Process samples in /input, but limit to first 100k files: . openbq --input data/input/ --mode face --limit 100000 . Generate EDA report directly from existing CSV: . openbq --input data/results.csv --mode report . For offline deployment on Linux server, download the pre-built static binary, and grant execute permission: . chmod +x openbq . Download . And replace the base command openbq with ./openbq: ./openbq --version . ",
-    "url": "/cookbook/bqconnectcli.html#use-cases",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#use-cases"
-  },"15": {
-    "doc": "Commmand Line Tool",
-    "title": "bqconnect CLI Task Flags",
-    "content": "| Short | Long | Description | . | -M | --mode | (REQUIRED) Specify openbq running mode (fingerprint, face, iris, speech, filter, report, preprocessing). | . | -I | --input | (REQUIRED) Specify input directory or CSV file for analysis. | . | -O | --output | (OPTIONAL) Specify output directory. | . | -R | --report | (OPTIONAL) Switch on/off EDA report generation (true, false). | . | -E | --engine | (OPTIONAL) Select alternative face analysis engine (openbq, ofiq, biqt, fusion). | . | NA | --fusion | (OPTIONAL) Fusion mode engine code. | . | -B | --benchmark | (OPTIONAL) Run system benchmarking analysis. | . | -L | --limit | (OPTIONAL) Set a limit for number of files to process. | . | -F | --filename | (OPTIONAL) Specify filename pattern for searching in the folder. | . | NA | --type | (OPTIONAL) Specify file types to process in the input folder. | . | -C | --convert | (OPTIONAL) Specify file types to convert before processing. | . | -T | --target | (OPTIONAL) Specify target type to convert to. | . | NA | --columns | (OPTIONAL) Select columns to investigate | . | -Q | --query | (OPTIONAL) Queries to apply on the columns | . | -W | --cwd | (OPTIONAL) Specify current working directory for url in the report | . | NA | --config | (OPTIONAL) Configure preprocessing task ([target format],[target width],[color mode (grayscale, rgb)]”). | . ",
-    "url": "/cookbook/bqconnectcli.html#bqconnect-cli-task-flags",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#bqconnect-cli-task-flags"
-  },"16": {
-    "doc": "Commmand Line Tool",
-    "title": "Python Entry Point Flags",
-    "content": "| Short | Long | Description | . | -v | --version | Display version info. | . | NA | --help | Display openbq task help info. | . | NA | --update | Check for new version backend container. | . | NA | --uninstall | Remove openbq. | . | NA | --tag | Specify backend container tag. | . | NA | --shm | Specify shared memory allocated to the container. | . Check verions: . openbq --version . Update bqconnect CLI (pull the latest container): . openbq --update . Uninstall bqconnect CLI (CLI tool and/or backend container): . openbq --uninstall . Configure shared memory allocated to docker container (will allocate half of the physical memory avaiable by default): . openbq --shm 8192MB [OpenBQ TASK OPTIONS] . Specify alternative backend container: . openbq --tag ghcr.io/open-source-biometric-quality-framework/bqcore-service:v1.0.0 [OpenBQ TASK OPTIONS] . ",
-    "url": "/cookbook/bqconnectcli.html#python-entry-point-flags",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#python-entry-point-flags"
-  },"17": {
-    "doc": "Commmand Line Tool",
-    "title": "Output Example",
-    "content": "Terminal Window . Quality Report . Result Overview . Statistics of column quality . Cross Analysis . Filter for Outliers . Tabulation of Outliers . You can click on it to view the origin file (need to be open in the working directory): . ",
-    "url": "/cookbook/bqconnectcli.html#output-example",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#output-example"
-  },"18": {
-    "doc": "Commmand Line Tool",
-    "title": "Log",
-    "content": "The log file will keep a record of information during the analysis process, including errors, warnings, and other metadata of the task. { \"metadata\": { \"version\": \"openbq v0.0.1 beta\", \"datetime\": \"2026-00-00 00:59:59.984337\", \"input directory\": \"data/finger/\", \"processed\": 208, \"failed\": 0, \"log\": 17, \"process time\": \"0h0m28s\" }, \"log\": [ { \"nfiq2\": \"Error: NFIQ2 computeQualityScore returned an error code: Could not create feature set from raw data: FRFXLL_ERR_FB_TOO_SMALL_AREA: Fingerprint area is too small. Most likely this is because the tip of the finger is presented.\", \"file\": \"data/finger/00001052_plain_500_10.png\" }, { \"convert\": \"jp2 -&gt; png\", \"file\": \"data/finger/solid_0_801x1000.jp2\" }, { \"nfiq2\": \"Error: NFIQ2 computeQualityScore returned an error code: Width is too large after trimming whitespace. WxH: 801x1000, but maximum width is 800\", \"file\": \"data/finger/solid_0_801x1000.jp2\" }, { \"convert\": \"jp2 -&gt; png\", \"file\": \"data/finger/solid_0_800x1001.jp2\" }, { \"nfiq2\": \"Error: NFIQ2 computeQualityScore returned an error code: Height is too large after trimming whitespace. WxH: 800x1001, but maximum height is 1000\", \"file\": \"data/finger/solid_0_800x1001.jp2\" }, ] } . ",
-    "url": "/cookbook/bqconnectcli.html#log",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#log"
-  },"19": {
-    "doc": "Commmand Line Tool",
-    "title": "Output",
-    "content": "The outputs will be saved at: data/output/. Note: The tool is designed to be executed with a /data folder in your working directory. The /data folder (where all the images are stored) will be mounted to the container. “Read and write” permission is required for this folder. It should work as long as the folder was created before spinning up the server. Otherwise, the ownership of the folder will need to be changed. ",
-    "url": "/cookbook/bqconnectcli.html#output",
-    
-    "relUrl": "/cookbook/bqconnectcli.html#output"
-  },"20": {
-    "doc": "Commmand Line Tool",
-    "title": "Commmand Line Tool",
-    "content": ". | Workflow | Install | Use Cases . | Validate Installation or Benchmarking | Analyze Iris Images | Match Filename Pattern | Match Specific File Formats | Pre-processing before Analyzing | Find Outliers using Filter | Select Alternative Face Analysis Engines | Fusion Engine Mode | Preprocessing Mode | Miscellaneous | . | bqconnect CLI Task Flags | Python Entry Point Flags | Output Example . | Terminal Window | Quality Report . | Result Overview | Statistics of column quality | Cross Analysis | . | Filter for Outliers | Tabulation of Outliers | . | Log | . ",
-    "url": "/cookbook/bqconnectcli.html",
-    
-    "relUrl": "/cookbook/bqconnectcli.html"
-  },"21": {
     "doc": "bqconnect CLI",
     "title": "bqconnect CLI",
     "content": ". | bqconnect CLI . | Setup | Usage | Uninstall | Output | . | . 🚀 Introducing the new bqconnect CLI! . 🌟 bqconnect CLI now supports ARM-based CPUs! Whether you’re on an Apple M‑series or a Qualcomm Snapdragon X‑series processor, you can leverage its performance for biometric data analysis. ",
     "url": "/getting_started/bqconnectcli.html",
     
     "relUrl": "/getting_started/bqconnectcli.html"
-  },"22": {
+  },"13": {
     "doc": "bqconnect CLI",
     "title": "Setup",
     "content": "Prerequisites: . | Docker | Python (3.10+) | AMD64 or ARM64 CPU | . Install bqconnect CLI . pip install openbq . ",
     "url": "/getting_started/bqconnectcli.html#setup",
     
     "relUrl": "/getting_started/bqconnectcli.html#setup"
-  },"23": {
+  },"14": {
     "doc": "bqconnect CLI",
     "title": "Usage",
     "content": "To validate the installation, you could start a benchmark task. openbq --benchmark . Example use cases for biometric quality assessment: . # Process all face images in 'data/' openbq --input data --mode face # Process iris images in 'data/iris/' openbq --input data/iris --mode iris # Process all face images using OFIQ engine openbq --input data --mode face --engine OFIQ # Enable EDA report for the assessment openbq --input data/fingerprint --mode fingerprint --report . Check current installed version: . openbq --verison . Get bqconnect CLI Update if available: . openbq --update . ",
     "url": "/getting_started/bqconnectcli.html#usage",
     
     "relUrl": "/getting_started/bqconnectcli.html#usage"
-  },"24": {
+  },"15": {
     "doc": "bqconnect CLI",
     "title": "Uninstall",
     "content": "openbq --uninstall . ",
     "url": "/getting_started/bqconnectcli.html#uninstall",
     
     "relUrl": "/getting_started/bqconnectcli.html#uninstall"
-  },"25": {
+  },"16": {
     "doc": "bqconnect CLI",
     "title": "Output",
     "content": "OpenBQ will produce the quality metrics in a CSV file, a EDA report when enabled. ",
     "url": "/getting_started/bqconnectcli.html#output",
     
     "relUrl": "/getting_started/bqconnectcli.html#output"
-  },"26": {
+  },"17": {
     "doc": "bqconnect CLI",
     "title": "Further details about the command and advanced option flags",
     "content": ". | Command Line Interface Cookbook | . ",
     "url": "/getting_started/bqconnectcli.html#further-details-about-the-command-and-advanced-option-flags",
     
     "relUrl": "/getting_started/bqconnectcli.html#further-details-about-the-command-and-advanced-option-flags"
+  },"18": {
+    "doc": "Commmand Line Tool",
+    "title": "Workflow",
+    "content": "--- config: theme: neutral layout: elk --- graph TD download([Install bqconnect CLI]) --&gt; data(Creat input folder in your workspace) data --&gt; run((Run command in terminal)) run --&gt; output[Processing] output --&gt; csv[Raw Data in CSV] output --&gt; quality[Quality Report in HTML] output --&gt; log[Log] output --&gt; outlier[Outlier Report in HTML] output --&gt; table[Outlier Table in HTML] . ",
+    "url": "/cookbook/bqconnectcli.html#workflow",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#workflow"
+  },"19": {
+    "doc": "Commmand Line Tool",
+    "title": "Install",
+    "content": "pip install openbq . ",
+    "url": "/cookbook/bqconnectcli.html#install",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#install"
+  },"20": {
+    "doc": "Commmand Line Tool",
+    "title": "Use Cases",
+    "content": "Validate Installation or Benchmarking . To validate your setup or benchmark your machine: . openbq --benchmark # you can specify modality (face, iris, finger) just like regular run too. openbq -B -M fingerprint # benchmark fingerprint analysis. openbq -B -M face -E ofiq # benchmark face analysis with OFIQ engine. Analyze Iris Images . If all the iris images are organised under the ‘data/input’ folder, the tool can be run in iris mode with the following command: . openbq --input data/input/ --mode iris . Match Filename Pattern . Should the fingerprint files follow a naming convention containing the text ‘finger’, such as finger_1.jpg or X_finger.png, they can be located and analysed using: . openbq --input data/input/ --mode iris --filename \"*FINGER*\" . Match Specific File Formats . If the input folder contains files in various formats and you want to focus on specific formats, the files can be identified and processed with this command: . openbq --input data/input/ --mode iris --type \"jp2,bmp\" . Pre-processing before Analyzing . Before initiating the fingerprint scanning process, the file format may need to be converted. Use the following command to convert files of JP2 and JPEG to PNG (the default target format): . openbq --input data/input/ --mode fingerprint --convert \"jp2,jpeg\" . If there is specific requirement for the file format, the following command can be used to specify the target format, for example, WSQ: . All the pre-processing processes are temporary only for the following analysis task, it will not modify the input file, and won’t be kept after the analysis. openbq --input data/input/ --mode fingerprint --target wsq . Find Outliers using Filter . When a filter is applied, there is going to be 2 extra outputs, a quality report on the outliers filtered and a page for you to view these samples. Get output of finderprint samples with NFIQ2 score larger than 60: . openbq --input data/input/ --mode finger --query \"NFIQ2&gt;60\" . Provide output CSV from previous run and apply filter: . openbq --mode filter --input data/output.csv --query \"NFIQ2&lt;40\" . Selected columns and apply filter query to them: . openbq --mode filter --input data/output.csv --columns \"NFIQ2,edge_std\" --query \"NFIQ2&lt;40\" . Note: If there is any space along the filepath, wrap it with double quotes and escape the space. Please refer to the example below: . e.g. input folder is data/iris folder/ . openbq --input \"data/iris\\ folder/\" --mode iris . Select Alternative Face Analysis Engines . Currently, OpenBQ support 3 analysis engines for face modality: . | OBQE (native Biometix) | OFIQ (by BSI) | BIQT (by MITRE) | . openbq --mode face --input data/input/ --engine ofiq . Fusion Engine Mode . Specify fusion as the engine will give you combined output from both BQAT and OFIQ: . openbq --mode face --input data/input/ --engine fusion . You may combine more than one engine using code below: . | Engine | Code | . | OBQE | 4 (100) | . | OFIQ | 2 (010) | . | BIQT | 1 (001) | . Enable OBQE and OFIQ: . openbq --mode face --input data/input/ --engine fusion --fusion 6 . All 3 engines: . openbq --mode face --input data/input/ --engine fusion --fusion 7 . Preprocessing Mode . You can feed a dataset to openbq and preprocess the images for later analysis. The following example shows how you can send the folder data/input/ in, and: . | Convert the images to PNG format | Convert color mode to RGB | Resize the images by percentage (30% in this case) | . openbq -M preprocess -I data/input/ --config png,0.3,rgb . And of course you could configured it to do single preprocess at a time. # convert images to BMP openbq -M preprocess -I data/input/ --config bmp # convert images to grayscale openbq -M preprocess -I data/input/ --config grayscale # resize images by width (300px in this case, height will be inferred accordingly, aspect ratio maintained) openbq -M preprocess -I data/input/ --config 300 . In terms of resizing configuration, number smaller than 10 will be treated as percentage/magnification, for instance, 3.7 will be 370%, while 128, which is greater than 10, will be 128 in width. Miscellaneous . Enable reporting to get a EDA report and preview page along with the raw CSV output: . openbq --input data/input/ --mode iris --report . Process samples in /input, but limit to first 100k files: . openbq --input data/input/ --mode face --limit 100000 . Generate EDA report directly from existing CSV: . openbq --input data/results.csv --mode report . For offline deployment on Linux server, download the pre-built static binary, and grant execute permission: . chmod +x openbq . Download . And replace the base command openbq with ./openbq: ./openbq --version . ",
+    "url": "/cookbook/bqconnectcli.html#use-cases",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#use-cases"
+  },"21": {
+    "doc": "Commmand Line Tool",
+    "title": "bqconnect CLI Task Flags",
+    "content": "| Short | Long | Description | . | -M | --mode | (REQUIRED) Specify openbq running mode (fingerprint, face, iris, speech, filter, report, preprocessing). | . | -I | --input | (REQUIRED) Specify input directory or CSV file for analysis. | . | -O | --output | (OPTIONAL) Specify output directory. | . | -R | --report | (OPTIONAL) Switch on/off EDA report generation (true, false). | . | -E | --engine | (OPTIONAL) Select alternative face analysis engine (openbq, ofiq, biqt, fusion). | . | NA | --fusion | (OPTIONAL) Fusion mode engine code. | . | -B | --benchmark | (OPTIONAL) Run system benchmarking analysis. | . | -L | --limit | (OPTIONAL) Set a limit for number of files to process. | . | -F | --filename | (OPTIONAL) Specify filename pattern for searching in the folder. | . | NA | --type | (OPTIONAL) Specify file types to process in the input folder. | . | -C | --convert | (OPTIONAL) Specify file types to convert before processing. | . | -T | --target | (OPTIONAL) Specify target type to convert to. | . | NA | --columns | (OPTIONAL) Select columns to investigate | . | -Q | --query | (OPTIONAL) Queries to apply on the columns | . | -W | --cwd | (OPTIONAL) Specify current working directory for url in the report | . | NA | --config | (OPTIONAL) Configure preprocessing task ([target format],[target width],[color mode (grayscale, rgb)]”). | . ",
+    "url": "/cookbook/bqconnectcli.html#bqconnect-cli-task-flags",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#bqconnect-cli-task-flags"
+  },"22": {
+    "doc": "Commmand Line Tool",
+    "title": "Python Entry Point Flags",
+    "content": "| Short | Long | Description | . | -v | --version | Display version info. | . | NA | --help | Display openbq task help info. | . | NA | --update | Check for new version backend container. | . | NA | --uninstall | Remove openbq. | . | NA | --tag | Specify backend container tag. | . | NA | --shm | Specify shared memory allocated to the container. | . Check verions: . openbq --version . Update bqconnect CLI (pull the latest container): . openbq --update . Uninstall bqconnect CLI (CLI tool and/or backend container): . openbq --uninstall . Configure shared memory allocated to docker container (will allocate half of the physical memory avaiable by default): . openbq --shm 8192MB [OpenBQ TASK OPTIONS] . Specify alternative backend container: . openbq --tag ghcr.io/open-source-biometric-quality-framework/bqcore-service:v1.0.0 [OpenBQ TASK OPTIONS] . ",
+    "url": "/cookbook/bqconnectcli.html#python-entry-point-flags",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#python-entry-point-flags"
+  },"23": {
+    "doc": "Commmand Line Tool",
+    "title": "Output Example",
+    "content": "Terminal Window . Quality Report . Result Overview . Statistics of column quality . Cross Analysis . Filter for Outliers . Tabulation of Outliers . You can click on it to view the origin file (need to be open in the working directory): . ",
+    "url": "/cookbook/bqconnectcli.html#output-example",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#output-example"
+  },"24": {
+    "doc": "Commmand Line Tool",
+    "title": "Log",
+    "content": "The log file will keep a record of information during the analysis process, including errors, warnings, and other metadata of the task. { \"metadata\": { \"version\": \"openbq v0.0.1 beta\", \"datetime\": \"2026-00-00 00:59:59.984337\", \"input directory\": \"data/finger/\", \"processed\": 208, \"failed\": 0, \"log\": 17, \"process time\": \"0h0m28s\" }, \"log\": [ { \"nfiq2\": \"Error: NFIQ2 computeQualityScore returned an error code: Could not create feature set from raw data: FRFXLL_ERR_FB_TOO_SMALL_AREA: Fingerprint area is too small. Most likely this is because the tip of the finger is presented.\", \"file\": \"data/finger/00001052_plain_500_10.png\" }, { \"convert\": \"jp2 -&gt; png\", \"file\": \"data/finger/solid_0_801x1000.jp2\" }, { \"nfiq2\": \"Error: NFIQ2 computeQualityScore returned an error code: Width is too large after trimming whitespace. WxH: 801x1000, but maximum width is 800\", \"file\": \"data/finger/solid_0_801x1000.jp2\" }, { \"convert\": \"jp2 -&gt; png\", \"file\": \"data/finger/solid_0_800x1001.jp2\" }, { \"nfiq2\": \"Error: NFIQ2 computeQualityScore returned an error code: Height is too large after trimming whitespace. WxH: 800x1001, but maximum height is 1000\", \"file\": \"data/finger/solid_0_800x1001.jp2\" }, ] } . ",
+    "url": "/cookbook/bqconnectcli.html#log",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#log"
+  },"25": {
+    "doc": "Commmand Line Tool",
+    "title": "Output",
+    "content": "The outputs will be saved at: data/output/. Note: The tool is designed to be executed with a /data folder in your working directory. The /data folder (where all the images are stored) will be mounted to the container. “Read and write” permission is required for this folder. It should work as long as the folder was created before spinning up the server. Otherwise, the ownership of the folder will need to be changed. ",
+    "url": "/cookbook/bqconnectcli.html#output",
+    
+    "relUrl": "/cookbook/bqconnectcli.html#output"
+  },"26": {
+    "doc": "Commmand Line Tool",
+    "title": "Commmand Line Tool",
+    "content": ". | Workflow | Install | Use Cases . | Validate Installation or Benchmarking | Analyze Iris Images | Match Filename Pattern | Match Specific File Formats | Pre-processing before Analyzing | Find Outliers using Filter | Select Alternative Face Analysis Engines | Fusion Engine Mode | Preprocessing Mode | Miscellaneous | . | bqconnect CLI Task Flags | Python Entry Point Flags | Output Example . | Terminal Window | Quality Report . | Result Overview | Statistics of column quality | Cross Analysis | . | Filter for Outliers | Tabulation of Outliers | . | Log | . ",
+    "url": "/cookbook/bqconnectcli.html",
+    
+    "relUrl": "/cookbook/bqconnectcli.html"
   },"27": {
     "doc": "CHANGELOG",
     "title": "CHANGELOG",
@@ -545,286 +545,370 @@
     
     "relUrl": "/contribute/github-workflow/#5-open-a-pull-request"
   },"78": {
-    "doc": "Contribute",
-    "title": "Contributor’s Guide",
-    "content": "OpenBQ is an open-source biometric quality framework developed and maintained by Biometix Pty Ltd. We welcome contributions from developers, testers, researchers and documentation writers. ",
-    "url": "/contribute/#contributors-guide",
+    "doc": "Trust & Governance",
+    "title": "Trust &amp; Governance",
+    "content": "How OpenBQ should be used, and how it handles biometric data. | Responsible Use | . Intended uses, the three commitments for deploying OpenBQ fairly (test thresholds across groups, keep a human fallback, don’t auto-exclude), guidance for identity systems, and known limitations. | Privacy &amp; Data Handling | . What data OpenBQ processes, where it goes, what it stores, optional network connections, and the responsibilities of the organisations that deploy it. ",
+    "url": "/governance/#trust--governance",
     
-    "relUrl": "/contribute/#contributors-guide"
+    "relUrl": "/governance/#trust--governance"
   },"79": {
-    "doc": "Contribute",
-    "title": "Where to start?",
-    "content": ". | Read the Getting Started guide to install and run OpenBQ. | Browse the repositories in the OpenBQ GitHub organisation. | Create a GitHub account if you don’t have one. | Read our Code of Conduct. | . ",
-    "url": "/contribute/#where-to-start",
-    
-    "relUrl": "/contribute/#where-to-start"
-  },"80": {
-    "doc": "Contribute",
-    "title": "Areas of contribution",
-    "content": "Code . | Fix bugs and implement new features | Add or improve quality metrics and modality support | Improve performance and integrations | . Testing . | Test OpenBQ on different datasets, platforms and environments | Report bugs with clear steps to reproduce | . Documentation . | Improve guides, tutorials and the cookbook | Fix errors and fill gaps in these docs | . Research and design . | Share feedback on quality measures and standards alignment | Propose enhancements through GitHub Issues | . ",
-    "url": "/contribute/#areas-of-contribution",
-    
-    "relUrl": "/contribute/#areas-of-contribution"
-  },"81": {
-    "doc": "Contribute",
-    "title": "Ready to fix an issue?",
-    "content": "Follow the GitHub Workflow to fork, branch, sign off your commits and raise a pull request. ",
-    "url": "/contribute/#ready-to-fix-an-issue",
-    
-    "relUrl": "/contribute/#ready-to-fix-an-issue"
-  },"82": {
-    "doc": "Contribute",
-    "title": "Found an issue or have an enhancement request?",
-    "content": "Open an issue in the relevant repository, following the Issue Reporting Guidelines. ",
-    "url": "/contribute/#found-an-issue-or-have-an-enhancement-request",
-    
-    "relUrl": "/contribute/#found-an-issue-or-have-an-enhancement-request"
-  },"83": {
-    "doc": "Contribute",
-    "title": "Licence",
-    "content": "OpenBQ is licensed under the Apache License 2.0. By contributing, you agree that your contributions are licensed under the same licence. Full guidelines are in CONTRIBUTING.md. ",
-    "url": "/contribute/#licence",
-    
-    "relUrl": "/contribute/#licence"
-  },"84": {
-    "doc": "Contribute",
-    "title": "Getting in touch",
-    "content": "For questions, open a GitHub Issue or Discussion, or contact [CONTACT EMAIL]. ",
-    "url": "/contribute/#getting-in-touch",
-    
-    "relUrl": "/contribute/#getting-in-touch"
-  },"85": {
-    "doc": "Contribute",
-    "title": "Contribute",
+    "doc": "Trust & Governance",
+    "title": "Trust & Governance",
     "content": " ",
-    "url": "/contribute/",
+    "url": "/governance/",
     
-    "relUrl": "/contribute/"
-  },"86": {
+    "relUrl": "/governance/"
+  },"80": {
     "doc": "Introduction",
     "title": "Overview",
     "content": "OpenBQ (Open Source Biometric Quality Framework) is an open source biometric quality assessment tool for generating and analyzing biometric samples’ quality against international standards as well as customized metrics. openbq functions by taking an input directory of biometric data and producing raw quality information and an analysis report. The quality of biometric samples is a key aspect of the performance and efficacy of a biometric system. Whilst there are a variety of tools suitable for each modality, this project is aimed to provide an open source framework to support all common modalities and allow for expansion as new methods are developed. --- config: theme: neutral layout: elk --- graph LR subgraph title [ ] core[bqcore] --&gt; face(\"`__Face__`\") core --&gt; finger(\"`__Fingerprint__`\") core --&gt; iris(\"`__Iris__`\") core --&gt; voice(\"`__Voice__`\") finger --&gt; nfiq([NFIQ2]) iris --&gt; biqt-iris([BIQT]) face --&gt; obqe([OBQE]) face --&gt; ofiq([OFIQ]) face --&gt; biqt-face([BIQT]) voice --&gt; nisqa([NISQA]) end title --&gt; cli([bqconnect CLI]) title --&gt; desktop([bqconnect Desktop]) click finger \"http://docs.openbq.io/modalities/fingerprint.html\" _blank click face \"http://docs.openbq.io/modalities/face.html\" _blank click iris \"http://docs.openbq.io/modalities/iris.html\" _blank click voice \"http://docs.openbq.io/modalities/voice.html\" _blank click cli \"https://github.com/Open-Source-Biometric-Quality-Framework/bqConnect-CLI\" _blank click service \"https://github.com/Open-Source-Biometric-Quality-Framework/bqCore-Service\" _blank click gui \"https://github.com/Open-Source-Biometric-Quality-Framework/bqConnect-Desktop\" _blank click nfiq \"https://github.com/usnistgov/NFIQ2\" _blank click biqt-face \"https://github.com/mitre/biqt-face\" _blank click biqt-iris \"https://github.com/mitre/biqt-iris\" _blank click obqe \"https://github.com/Open-Source-Biometric-Quality-Framework\" _blank click ofiq \"https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Freie-Software/OFIQ/OFIQ_node.html\" _blank click nisqa \"https://github.com/gabrielmittag/NISQA\" _blank . ",
     "url": "/#overview",
     
     "relUrl": "/#overview"
-  },"87": {
+  },"81": {
     "doc": "Introduction",
     "title": "Modalities",
     "content": ". | Fingerprint . The engine for the analysis of fingerprints is based on NIST/NFIQ2 quality features. The quality score links the image quality of optical and ink 500 PPI fingerprints to operational recognition performance. | Face . The face image assessment module provides metrics including head pose, smile detection, inter-eye distance, closed eyes, etc. | Iris . The iris sample assessment module provides various quality attributes, features, and ISO metrics. | Voice . The voice assessment module provides various quality metrics, including naturalness, colouration, noisiness, etc. | . Key features of the project . | Biometrics quality assessment platform for different modalities and processing engines | A variety of different methods of access, including via CLI, web page and/or web API | Simple installation via Docker | Quality report | Built by an experienced biometric consulting team | An active open-source community | . Supporting libraries . | NFIQ2 | OFIQ | BIQT | MediaPipe | NISQA | . ",
     "url": "/#modalities",
     
     "relUrl": "/#modalities"
-  },"88": {
+  },"82": {
     "doc": "Introduction",
     "title": "The Toolbox",
     "content": ". | CLI . OpenBQ in the terminal. A CLI tool for easy biometric quality assessment. | . ",
     "url": "/#the-toolbox",
     
     "relUrl": "/#the-toolbox"
-  },"89": {
+  },"83": {
     "doc": "Introduction",
     "title": "Roadmap",
     "content": "Coming soon 🚀 . Please contact us if you’d like more information. ",
     "url": "/#roadmap",
     
     "relUrl": "/#roadmap"
-  },"90": {
+  },"84": {
     "doc": "Introduction",
     "title": "Introduction",
     "content": ". Releases . OpenBQ v0.1.3 released!🎉 . by Biometix . ",
     "url": "/",
     
     "relUrl": "/"
+  },"85": {
+    "doc": "Contribute",
+    "title": "Contributor’s Guide",
+    "content": "OpenBQ is an open-source biometric quality framework developed and maintained by Biometix Pty Ltd. We welcome contributions from developers, testers, researchers and documentation writers. ",
+    "url": "/contribute/#contributors-guide",
+    
+    "relUrl": "/contribute/#contributors-guide"
+  },"86": {
+    "doc": "Contribute",
+    "title": "Where to start?",
+    "content": ". | Read the Getting Started guide to install and run OpenBQ. | Browse the repositories in the OpenBQ GitHub organisation. | Create a GitHub account if you don’t have one. | Read our Code of Conduct. | . ",
+    "url": "/contribute/#where-to-start",
+    
+    "relUrl": "/contribute/#where-to-start"
+  },"87": {
+    "doc": "Contribute",
+    "title": "Areas of contribution",
+    "content": "Code . | Fix bugs and implement new features | Add or improve quality metrics and modality support | Improve performance and integrations | . Testing . | Test OpenBQ on different datasets, platforms and environments | Report bugs with clear steps to reproduce | . Documentation . | Improve guides, tutorials and the cookbook | Fix errors and fill gaps in these docs | . Research and design . | Share feedback on quality measures and standards alignment | Propose enhancements through GitHub Issues | . ",
+    "url": "/contribute/#areas-of-contribution",
+    
+    "relUrl": "/contribute/#areas-of-contribution"
+  },"88": {
+    "doc": "Contribute",
+    "title": "Ready to fix an issue?",
+    "content": "Follow the GitHub Workflow to fork, branch, sign off your commits and raise a pull request. ",
+    "url": "/contribute/#ready-to-fix-an-issue",
+    
+    "relUrl": "/contribute/#ready-to-fix-an-issue"
+  },"89": {
+    "doc": "Contribute",
+    "title": "Found an issue or have an enhancement request?",
+    "content": "Open an issue in the relevant repository, following the Issue Reporting Guidelines. ",
+    "url": "/contribute/#found-an-issue-or-have-an-enhancement-request",
+    
+    "relUrl": "/contribute/#found-an-issue-or-have-an-enhancement-request"
+  },"90": {
+    "doc": "Contribute",
+    "title": "Licence",
+    "content": "OpenBQ is licensed under the Apache License 2.0. By contributing, you agree that your contributions are licensed under the same licence. Full guidelines are in CONTRIBUTING.md. ",
+    "url": "/contribute/#licence",
+    
+    "relUrl": "/contribute/#licence"
   },"91": {
+    "doc": "Contribute",
+    "title": "Getting in touch",
+    "content": "For questions, open a GitHub Issue or Discussion, or contact [CONTACT EMAIL]. ",
+    "url": "/contribute/#getting-in-touch",
+    
+    "relUrl": "/contribute/#getting-in-touch"
+  },"92": {
+    "doc": "Contribute",
+    "title": "Contribute",
+    "content": " ",
+    "url": "/contribute/",
+    
+    "relUrl": "/contribute/"
+  },"93": {
     "doc": "Iris",
     "title": "Overview",
     "content": "The iris sample assessment module provides various quality attributes, features, and ISO metrics. ",
     "url": "/modalities/iris.html#overview",
     
     "relUrl": "/modalities/iris.html#overview"
-  },"92": {
+  },"94": {
     "doc": "Iris",
     "title": "Examples of Iris quality variation",
     "content": ". ",
     "url": "/modalities/iris.html#examples-of-iris-quality-variation",
     
     "relUrl": "/modalities/iris.html#examples-of-iris-quality-variation"
-  },"93": {
+  },"95": {
     "doc": "Iris",
     "title": "Input",
     "content": "Create a folder named data under your working directory, and put your iris images in this folder . ",
     "url": "/modalities/iris.html#input",
     
     "relUrl": "/modalities/iris.html#input"
-  },"94": {
+  },"96": {
     "doc": "Iris",
     "title": "Output",
     "content": "openbq will produce the quality scores generated by the engines as well as additional information in columns. It will be saved as CSV from CLI or JSON from API. Iris: . | Column | Description | . | quality | An overall quality score that leverages several statistics together | . | contrast | Raw score quantifying overall image contrast | . | sharpness | Raw score quantifying the sharpness of the image | . | iris_diameter | Raw diameter of the iris measured in pixels | . | percent_visible_iris | Percentage of visible iris area | . | iris_pupil_gs | Raw measure quantifying how distinguishable the boundary is between the pupil and the iris | . | iris_sclera_gs | Raw measure quantifying how distinguishable the boundary is between the iris and the sclera | . | iso_overall_quality | The overall ISO quality score based on the product of normalized individual iso metrics | . | iso_greyscale_utilization | The spread of intensity values regarding the pixel values within the iris portion of the image, recommended value: 6 or greater | . | iso_iris_pupil_concentricity | The degree to which the pupil centre and the iris centre are in the same location, recommended value: 90 or greater | . | iso_iris_pupil_contrast | The image characteristics at the boundary between the iris region and the pupil, recommended value: 30 or greater | . | iso_iris_pupil_ratio | The degree to which the pupil is dilated or constricted, recommended value: between 20 and 70 | . | iso_iris_sclera_contrast | The image characteristics at the boundary between the iris region and the sclera, recommended value: greater than 5 | . | iso_margin_adequacy | The degree to which the iris portion of the image is centred relative to the edges of the entire image, recommended value: greater than 80 | . | iso_pupil_boundary_circularity | The circularity of the iris-pupil boundary | . | iso_sharpness | The degree of focus present in the image | . | iso_usable_iris_area | The fraction of the iris portion of the image that is not occluded by eyelids, eyelashes, or specular reflections | . | image_width | Width of the input in pixels | . | image_height | Height of the input in pixels | . Iris Engine . Report . Add --report to get an EDA report of your results: . openbq --mode iris --input data/iris --report . For iris, start with these columns: . | Column | What to look for | . | quality, iso_overall_quality | The distributions show overall dataset quality. | . | sharpness, iso_sharpness | Out-of-focus images. | . | percent_visible_iris | Iris covered by eyelids or eyelashes. | . | iso_iris_pupil_ratio | Pupil too dilated or constricted (recommended 20–70). | . | iso_margin_adequacy | Iris not centred in the image (recommended above 80). | . | iso_greyscale_utilization | Poor use of the grey-level range (recommended 6 or greater). | . To pull out samples outside the recommended ranges: . openbq --mode filter --input &lt;path to output CSV&gt; --query \"iso_iris_pupil_ratio &lt; 20 or iso_iris_pupil_ratio &gt; 70\" . See Output and Reports for what the report contains. ",
     "url": "/modalities/iris.html#output",
     
     "relUrl": "/modalities/iris.html#output"
-  },"95": {
+  },"97": {
     "doc": "Iris",
     "title": "Iris",
     "content": ". | Overview | Examples of Iris quality variation | Input | Output . | Report | . | . ",
     "url": "/modalities/iris.html",
     
     "relUrl": "/modalities/iris.html"
-  },"96": {
+  },"98": {
     "doc": "Issue Reporting Guidelines",
     "title": "Issue Reporting Guidelines",
     "content": "Report bugs and enhancement requests as GitHub Issues in the relevant repository in the OpenBQ GitHub organisation. ",
     "url": "/contribute/issue-reporting/",
     
     "relUrl": "/contribute/issue-reporting/"
-  },"97": {
+  },"99": {
     "doc": "Issue Reporting Guidelines",
     "title": "Before you report",
     "content": ". | Search existing issues to check it hasn’t already been reported. | Make sure you are using the latest version. | . ",
     "url": "/contribute/issue-reporting/#before-you-report",
     
     "relUrl": "/contribute/issue-reporting/#before-you-report"
-  },"98": {
+  },"100": {
     "doc": "Issue Reporting Guidelines",
     "title": "What to include",
     "content": ". | Title: a short, clear summary of the problem | Repository and version you are using | Environment: operating system, Python version, Docker or local install | Steps to reproduce: numbered steps someone else can follow | Expected behaviour and actual behaviour | Logs or screenshots, where helpful (remove any personal or biometric data first) | . ",
     "url": "/contribute/issue-reporting/#what-to-include",
     
     "relUrl": "/contribute/issue-reporting/#what-to-include"
-  },"99": {
+  },"101": {
     "doc": "Issue Reporting Guidelines",
     "title": "Enhancement requests",
     "content": "Describe the problem you want solved, your proposed solution, and any alternatives you considered. ",
     "url": "/contribute/issue-reporting/#enhancement-requests",
     
     "relUrl": "/contribute/issue-reporting/#enhancement-requests"
-  },"100": {
+  },"102": {
     "doc": "Issue Reporting Guidelines",
     "title": "Security vulnerabilities",
     "content": "Do not report security vulnerabilities in public issues. Email [SECURITY CONTACT EMAIL] instead. ",
     "url": "/contribute/issue-reporting/#security-vulnerabilities",
     
     "relUrl": "/contribute/issue-reporting/#security-vulnerabilities"
-  },"101": {
+  },"103": {
     "doc": "Limitations",
     "title": "Limitations",
     "content": "Memory Pressure . When processing a large dataset, you may encounter OOM issue, the worker will be restarted automatically and retry the job, but this will slow down your workflow. You could limit the memory or CPU available to Docker runtime or increase physical memory. Modify --cpus or --memory flags or in the Docker desktop app. Iris Sample Resizing . The size/resolution of the iris image will be rescaled for processing if out of range. When resized, the quality score might deviate from original input. For certain edge cases, the processing engine may fail to generate output. BIQT-Iris . ",
     "url": "/cookbook/limitation.html",
     
     "relUrl": "/cookbook/limitation.html"
-  },"102": {
+  },"104": {
     "doc": "Modalities",
     "title": "Modalities",
     "content": ". | Fingerprint | . The engine for the analysis of fingerprints is based on NIST/NFIQ2 quality features. The quality score links the image quality of optical and ink 500 PPI fingerprints to operational recognition performance. | Face | . The face image assessment module provides metrics including head pose, smile detection, inter-eye distance, closed eyes, etc. | Iris | . The iris sample assessment module provides various quality attributes, features, and ISO metrics. | Voice | . The speech assessment module provides various quality metrics, including naturalness, noisiness, etc. ",
     "url": "/modalities/modalities.html",
     
     "relUrl": "/modalities/modalities.html"
-  },"103": {
-    "doc": "Privacy and Data Handling",
+  },"105": {
+    "doc": "Privacy & Data Handling",
     "title": "Privacy and Data Handling",
     "content": "OpenBQ is built on privacy-by-design principles: biometric data stays on infrastructure you control, is processed only for as long as a run takes, and is never sent to Biometix or any third party. This page explains how OpenBQ handles data, what its outputs contain, and what deployers are responsible for. ",
-    "url": "/privacy/",
+    "url": "/privacy/#privacy-and-data-handling",
     
-    "relUrl": "/privacy/"
-  },"104": {
-    "doc": "Privacy and Data Handling",
+    "relUrl": "/privacy/#privacy-and-data-handling"
+  },"106": {
+    "doc": "Privacy & Data Handling",
     "title": "How OpenBQ handles data",
     "content": ". | Runs locally. All processing happens in a Docker container on your own machine or server. OpenBQ does not upload biometric samples or results anywhere, and collects no telemetry. | Transient processing. Samples are read from the folder you mount and assessed inside the container. Any temporary working copies are deleted when the run finishes, and the container is removed when it exits. | Samples are never copied into outputs. OpenBQ writes only quality metrics and attributes, such as scores, measurements and detections. Images and recordings are not stored in or embedded in any output file. | No retention by OpenBQ. OpenBQ keeps nothing after a run. Results are saved only in the folder you choose (see Output), and how long they are kept is the deployer’s decision. | . --- config: theme: neutral flowchart: subGraphTitleMargin: top: 5 bottom: 35 --- flowchart LR subgraph host [\"Your infrastructure\"] samples[(\"Biometric samples\")] subgraph container [\"OpenBQ container&lt;br/&gt;&lt;i&gt;(removed after each run&lt;/i&gt;)\"] proc[\"Transient processing\"] end results[(\"Results&lt;br/&gt;quality metrics only\")] end samples -- \"read\" --&gt; proc proc -- \"CSV · JSON · HTML\" --&gt; results ext([\"Biometix / third parties\"]) host -. \"nothing sent\" .-x ext . ",
     "url": "/privacy/#how-openbq-handles-data",
     
     "relUrl": "/privacy/#how-openbq-handles-data"
-  },"105": {
-    "doc": "Privacy and Data Handling",
+  },"107": {
+    "doc": "Privacy & Data Handling",
     "title": "What the outputs contain",
     "content": "Results are quality metrics, not biometric samples. However, some output can still be personal information: . | Output | Why it may be personal information | . | file column (every modality) | The path to each sample. File names often contain names, ID numbers or dates of birth. | . | Face attributes (OBQE engine) | Estimated age, gender, ethnicity, emotion and headgear_detection. Linked to a sample, these may be sensitive personal information. | . | Reports and data tables | Built from the results CSV, so they contain the same information, and the data table links back to each sample. | . Store and share result files with the same care as the samples themselves. Estimated attributes are provided to help assess quality and capture conditions across a dataset (for example, checking whether quality differs between groups). They are estimates, not ground truth, and must not be used to identify or profile individuals. ",
     "url": "/privacy/#what-the-outputs-contain",
     
     "relUrl": "/privacy/#what-the-outputs-contain"
-  },"106": {
-    "doc": "Privacy and Data Handling",
+  },"108": {
+    "doc": "Privacy & Data Handling",
     "title": "Use pseudonymous file names",
     "content": "Because results record the path to each sample, the safest approach is to remove identifying details from file names before running OpenBQ: . | Rename each file to a neutral ID, e.g. 0001.jpg, 0002.jpg. | Keep the mapping between IDs and people in a separate, secured file that is not shared with the results. | Run OpenBQ on the renamed files. | . Results can still be matched back to individuals when needed, using the mapping file, while the result files themselves contain no names or ID numbers. ",
     "url": "/privacy/#use-pseudonymous-file-names",
     
     "relUrl": "/privacy/#use-pseudonymous-file-names"
-  },"107": {
-    "doc": "Privacy and Data Handling",
+  },"109": {
+    "doc": "Privacy & Data Handling",
     "title": "Configuration and models",
     "content": "Apart from your samples, OpenBQ uses only files bundled in its Docker image. None of these contain personal information, and OpenBQ downloads nothing at runtime. | Import | What it is | Contains personal information? | . | OBQE models (selfie_segmenter.tflite, hair_segmenter.tflite, haarcascade_smile.xml) | Pre-trained models for background, hair and smile detection | No, model weights only | . | OFIQ configuration (ofiq_config.jaxn) and models | OFIQ engine settings and quality models | No | . | NISQA weights (nisqa.tar, nisqa_tts.tar) | Speech quality model weights | No | . | NFIQ2 and BIQT | Built into the engines | No | . | Built-in thresholds | Fixed values in the code, e.g. face detection confidence (0.7) | No | . | Your command-line settings | --query, --config, --type and other options | Only what you enter; used for that run and not stored | . ",
     "url": "/privacy/#configuration-and-models",
     
     "relUrl": "/privacy/#configuration-and-models"
-  },"108": {
-    "doc": "Privacy and Data Handling",
+  },"110": {
+    "doc": "Privacy & Data Handling",
     "title": "Deployer responsibilities",
     "content": "OpenBQ is a tool, not a service: Biometix never receives or processes your data. The organisation that deploys OpenBQ is the data controller and keeps full ownership, control and responsibility for compliance, including: . | Lawful basis and consent for collecting and assessing biometric samples | Notices to the people whose samples are assessed | Access, correction and deletion requests from those people | Security and retention of samples and result files | Use of results, including any decisions made from quality scores or estimated attributes | . ",
     "url": "/privacy/#deployer-responsibilities",
     
     "relUrl": "/privacy/#deployer-responsibilities"
-  },"109": {
-    "doc": "Privacy and Data Handling",
+  },"111": {
+    "doc": "Privacy & Data Handling",
     "title": "Applicable laws",
     "content": "OpenBQ’s local, transient design is intended to support deployers in meeting data protection laws such as: . | Australia: Privacy Act 1988 and the Australian Privacy Principles (APPs) | European Union: General Data Protection Regulation (GDPR) and the EU AI Act | India: Digital Personal Data Protection Act 2023 | . Deployers should confirm which laws apply to their use. This page is not legal advice. ",
     "url": "/privacy/#applicable-laws",
     
     "relUrl": "/privacy/#applicable-laws"
-  },"110": {
-    "doc": "Privacy and Data Handling",
+  },"112": {
+    "doc": "Privacy & Data Handling",
     "title": "Optional AI features (bqInsights Desktop)",
     "content": "The built-in AI assistant in bqInsights Desktop runs locally with Ollama by default, so nothing leaves your computer. If you choose OpenAI or Claude as the AI provider instead, any data you send to the assistant is processed by that provider under its own terms. If you don’t need AI features, you can leave them switched off. ",
     "url": "/privacy/#optional-ai-features-bqinsights-desktop",
     
     "relUrl": "/privacy/#optional-ai-features-bqinsights-desktop"
-  },"111": {
-    "doc": "Privacy and Data Handling",
+  },"113": {
+    "doc": "Privacy & Data Handling",
     "title": "This documentation website",
     "content": "docs.openbq.io uses Google Analytics, with IP anonymisation enabled, to understand how the documentation is used. It does not collect biometric data. You can opt out with your browser’s privacy settings or the Google Analytics opt-out add-on. ",
     "url": "/privacy/#this-documentation-website",
     
     "relUrl": "/privacy/#this-documentation-website"
-  },"112": {
-    "doc": "Privacy and Data Handling",
+  },"114": {
+    "doc": "Privacy & Data Handling",
     "title": "Contact",
     "content": "For privacy questions, contact [CONTACT EMAIL]. ",
     "url": "/privacy/#contact",
     
     "relUrl": "/privacy/#contact"
-  },"113": {
+  },"115": {
+    "doc": "Privacy & Data Handling",
+    "title": "Privacy & Data Handling",
+    "content": " ",
+    "url": "/privacy/",
+    
+    "relUrl": "/privacy/"
+  },"116": {
     "doc": "RELEASE NOTES",
     "title": "RELEASE NOTES",
     "content": ". | RELEASE NOTES . | BQCore Service . | v0.1.3 (2026-10-08) 🆕 | . | . | . ",
     "url": "/releasenotes/",
     
     "relUrl": "/releasenotes/"
-  },"114": {
+  },"117": {
     "doc": "RELEASE NOTES",
     "title": "BQCore Service",
     "content": ". v0.1.3 (2026-10-08) 🆕 . 🚀 Engines . | OBQE: v1.6.5 (557b77b) | OFIQ: v1.1.1 (2eb26a3) –&gt; v1.2.0 (d9beef8) | NFIQ2: v2.3.0 (76b8c4e) | BIQT: v26.04 (84485d5) | NISQA: latest (fe84f0f) | . v0.1.0 (2026-02-06) . 🚀 Engines . | OBQE: v1.6.5 (557b77b) | OFIQ: v1.1.1 (2eb26a3) | NFIQ2: v2.3.0 (76b8c4e) | BIQT: v26.04 (84485d5) | NISQA: latest (fe84f0f) | . ",
     "url": "/releasenotes/#bqcore-service",
     
     "relUrl": "/releasenotes/#bqcore-service"
-  },"115": {
+  },"118": {
+    "doc": "Responsible Use",
+    "title": "Responsible Use",
+    "content": "OpenBQ measures the quality of biometric samples: face, fingerprint, iris and voice. Its scores are used to give feedback at capture time, to evaluate devices and algorithms, to curate datasets and to monitor live systems. Used carelessly, the same scores can lead to people being turned away, or to some groups being treated less fairly than others. This page sets out how OpenBQ is intended to be used and what we expect of anyone who deploys it, whatever the setting. ",
+    "url": "/responsible-use/",
+    
+    "relUrl": "/responsible-use/"
+  },"119": {
+    "doc": "Responsible Use",
+    "title": "What OpenBQ is and is not",
+    "content": "| OpenBQ is | OpenBQ is not | . | A tool for measuring sample quality and giving capture feedback | An identification, matching or verification system | . | A way to benchmark sensors, algorithms, operators, sites and datasets | A tool for deciding whether a person is entitled to access, a service or a benefit | . | A source of evidence for improving capture processes and data | A tool for surveillance, profiling or inferring personal characteristics | . A quality score describes a sample, not a person. A low score means that a particular capture may be harder to use. It says nothing about the person’s identity, entitlement or trustworthiness. ",
+    "url": "/responsible-use/#what-openbq-is-and-is-not",
+    
+    "relUrl": "/responsible-use/#what-openbq-is-and-is-not"
+  },"120": {
+    "doc": "Responsible Use",
+    "title": "Where OpenBQ can be used",
+    "content": "The principles on this page apply to every use. Each setting adds its own considerations. | Use case | Typical use of OpenBQ | What to watch for | . | Research and dataset curation | Profiling datasets, filtering samples, building balanced test sets | Filtering out low-quality samples can quietly remove whole groups of people. Check the demographic balance before and after filtering. | . | Sensor and device evaluation | Comparing capture devices, procurement testing, conformance checks | Test with a varied group of people, not only staff or volunteers who are easy to capture. | . | Algorithm benchmarking | Measuring how quality affects matching performance, comparing quality algorithms | Report results by group as well as overall, and say which datasets were used. | . | Operational monitoring | Quality dashboards for sites, operators and devices over time | Use quality trends to improve equipment and training, not to penalise individual operators. | . | Enrolment and capture systems | Real-time feedback during capture (identity, civil registration, health, social protection, border, workforce or access control) | People must not be refused because of a score. See the three commitments below and the section on identity systems. | . ",
+    "url": "/responsible-use/#where-openbq-can-be-used",
+    
+    "relUrl": "/responsible-use/#where-openbq-can-be-used"
+  },"121": {
+    "doc": "Responsible Use",
+    "title": "Our three commitments",
+    "content": "1. Test thresholds across groups . Quality thresholds that work well on average can fail particular groups of people. Biometric quality is known to vary with age, occupation, health, disability, skin tone, eye colour and environmental conditions. Examples include worn fingerprints among manual workers and older people, small or developing fingerprints in children, and lighting that suits some skin tones better than others. Whenever a threshold is used, whether to accept a capture, filter a dataset or pass a device test: . | Evaluate on representative data: use samples that reflect the people the system will actually serve, not only a vendor or laboratory dataset. | Compare outcomes across groups: measure rejection, recapture or exclusion rates by age band and other relevant groups, where collecting that information is lawful and has been consented to. | Investigate gaps: if a group is affected noticeably more often, adjust the threshold, the process or the equipment before relying on it. | Document the decision: record which thresholds were chosen, what data they were tested on and the results. Review them when devices, software or the population change. | . OpenBQ reports and BQInsights distributions can be used to carry out this analysis. 2. Keep a human fallback . A quality score should support human judgement, not replace it. | Guide recapture: when a sample scores low, show the operator why (for example, poor focus, low contrast or pose) and allow a recapture. | Limit retries: set a reasonable number of recapture attempts so people are not kept in a loop. | Allow review and override: an operator, supervisor or analyst should be able to accept the best available sample, or overrule an automated filtering decision, and record a reason. | Keep an audit trail: log overrides and exceptions so that patterns can be reviewed, and so that people are supported rather than penalised for using them. | . 3. Don’t auto-exclude . No one should be refused enrolment, access or a service, or left out of a dataset or evaluation without review, because OpenBQ returned a low quality score. | Use exception handling: where a biometric cannot be captured, or cannot be captured to the usual quality, record it as an exception and continue. | Offer another modality: if one modality is unusable, for example fingerprints for a person with worn or missing fingers, use another such as face or iris. | Keep a non-biometric pathway: where people depend on the system for access or services, have an alternative process for those who cannot provide usable biometrics. | Don’t use scores as eligibility criteria: do not use quality scores, alone or combined with other data, to rank, deprioritise or disqualify people. | . ",
+    "url": "/responsible-use/#our-three-commitments",
+    
+    "relUrl": "/responsible-use/#our-three-commitments"
+  },"122": {
+    "doc": "Responsible Use",
+    "title": "Using OpenBQ with identity systems",
+    "content": "OpenBQ integrates with identity platforms such as MOSIP, where it checks sample quality during registration. Identity systems have particularly high stakes, because exclusion from an ID can mean exclusion from healthcare, education, banking and voting. When OpenBQ is used in this setting: . | Follow the ID4D Principles: the World Bank Principles on Identification for Sustainable Development call for coverage that reaches everyone without discrimination and for lowering barriers to access. | Use the platform’s exception process: MOSIP’s Inclusion principle marks a modality as an exception and captures a photograph as evidence when biometrics cannot be collected. OpenBQ quality checks should lead into that process, never block registration. | Configure thresholds per deployment: registration-centre thresholds should be set and tested for the local population and devices, following commitment 1, rather than copied from another country or programme. | . ",
+    "url": "/responsible-use/#using-openbq-with-identity-systems",
+    
+    "relUrl": "/responsible-use/#using-openbq-with-identity-systems"
+  },"123": {
+    "doc": "Responsible Use",
+    "title": "Privacy and data handling",
+    "content": "OpenBQ processes samples locally and does not send biometric data to Biometix. For what data is processed, the optional network connections and the responsibilities of deployers, see Privacy &amp; Data Handling. ",
+    "url": "/responsible-use/#privacy-and-data-handling",
+    
+    "relUrl": "/responsible-use/#privacy-and-data-handling"
+  },"124": {
+    "doc": "Responsible Use",
+    "title": "Known limitations",
+    "content": ". | Calibration: quality algorithms are calibrated on specific datasets and may not reflect every population, device or environment. NFIQ 2, OFIQ and BIQT each document their own scope and limitations. | Validity: a quality score predicts how useful a sample is likely to be for matching, but it is not a guarantee of match performance. | Modality-specific factors: fingerprint quality is affected by skin condition, age and sensor type. Face quality is affected by lighting, pose, exposure and occlusion such as headwear or glasses. Iris quality is affected by focus, eyelid occlusion and contact lenses. Voice quality is affected by background noise, microphones and language. | Technical limits: see Limitations for processing limits such as memory use and iris image resizing. | Speech models: the pretrained NISQA speech-quality model weights are licensed for non-commercial use only. See Licensing &amp; Dependencies. | . ",
+    "url": "/responsible-use/#known-limitations",
+    
+    "relUrl": "/responsible-use/#known-limitations"
+  },"125": {
+    "doc": "Responsible Use",
+    "title": "Reporting concerns",
+    "content": "If you see OpenBQ producing unfair outcomes for a group of people, or being used in a way that conflicts with this page, please tell us: . | Open an issue on GitHub | Email info@openbq.io | . We review reports and use them to improve the software, its documentation and this guidance. ",
+    "url": "/responsible-use/#reporting-concerns",
+    
+    "relUrl": "/responsible-use/#reporting-concerns"
+  },"126": {
+    "doc": "Responsible Use",
+    "title": "References",
+    "content": ". | ISO/IEC 29794-1, Biometric sample quality — Framework | NIST, NFIQ 2 · BSI, OFIQ | World Bank ID4D, Principles on Identification for Sustainable Development | MOSIP, Inclusion | . This page is guidance and does not constitute legal advice. Deployers should seek their own legal advice on the laws that apply to them. ",
+    "url": "/responsible-use/#references",
+    
+    "relUrl": "/responsible-use/#references"
+  },"127": {
     "doc": "Voice",
     "title": "Overview",
     "content": "The speech assessment module provides various quality metrics, including naturalness, colouration, noisiness, etc. ",
     "url": "/modalities/voice.html#overview",
     
     "relUrl": "/modalities/voice.html#overview"
-  },"116": {
+  },"128": {
     "doc": "Voice",
     "title": "Input",
     "content": "Create a folder named data under your working directory and put your audio files in this folder. Suported file formats: . | wav | . Due to algorithm limitation, sub-folder might not work as expected. If your folder with audio files is in data/speech/, files in data/speech/audio/ won’t be processed. ",
     "url": "/modalities/voice.html#input",
     
     "relUrl": "/modalities/voice.html#input"
-  },"117": {
+  },"129": {
     "doc": "Voice",
     "title": "Output",
     "content": "openbq will produce the quality scores generated by the engines as well as additional information in columns. It will be saved as CSV from CLI or JSON from API. Speech: . | Column | Description | . | quality | Overall quality estimation of the speech audio file. | . | noisiness | Quality degradation such as background, circuit, or coding noise. | . | discontinuity | Quality degradation caused by isolated or non-stationary distortions, e.g. introduced by packet-loss or clipping. | . | coloration | Quality degradation caused by frequency response distortions, e.g. introduced by bandwidth limitation, low bitrate codecs, or packet-loss concealment. | . | loudness | Influence of the loudness on the perceived quality of transmitted speech. | . | naturalness | Estimation of the naturalness of synthetic speech. | . NISQA Model . ",
     "url": "/modalities/voice.html#output",
     
     "relUrl": "/modalities/voice.html#output"
-  },"118": {
+  },"130": {
     "doc": "Voice",
     "title": "Voice",
     "content": ". | Overview | Input | Output | . ",

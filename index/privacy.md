@@ -1,7 +1,8 @@
 ---
 layout: default
-title: Privacy and Data Handling
-nav_order: 7
+title: Privacy & Data Handling
+parent: Trust & Governance
+nav_order: 2
 permalink: /privacy/
 ---
 
