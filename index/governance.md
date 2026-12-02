@@ -9,12 +9,12 @@ permalink: /governance/
 
 ## Trust & Governance
 
-How Open**BQ** should be used, and how it handles biometric data.
+How OpenBQ should be used, and how it handles biometric data.
 
 + [__Responsible Use__](/responsible-use/)
 
-Intended uses, the three commitments for deploying Open**BQ** fairly (test thresholds across groups, keep a human fallback, don't auto-exclude), guidance for identity systems, and known limitations.
+Intended uses, the three commitments for deploying OpenBQ fairly (test thresholds across groups, keep a human fallback, don't auto-exclude), guidance for identity systems, and known limitations.
 
 + [__Privacy & Data Handling__](/privacy/)
 
-What data Open**BQ** processes, where it goes, what it stores, optional network connections, and the responsibilities of the organisations that deploy it.
+What data OpenBQ processes, where it goes, what it stores, optional network connections, and the responsibilities of the organisations that deploy it.
