@@ -7,7 +7,7 @@ permalink: /about/
 
 ## About Us
 
-### What is Open**BQ**?​
+### What is OpenBQ?​
 
 - Open source software​
 - Multimodal function (face, fingerprint, iris, voice)​

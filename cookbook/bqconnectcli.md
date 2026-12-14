@@ -141,7 +141,7 @@ openbq --input "data/iris\ folder/" --mode iris
 <a name="alt-engine">
 ### Select Alternative Face Analysis [Engines](https://docs.openbq.io/modalities/face.html#alt-engine-output)
 
-Currently, Open**BQ** support 3 analysis engines for face modality:
+Currently, OpenBQ support 3 analysis engines for face modality:
 
 + OBQE (native Biometix)
 + OFIQ (by BSI)
