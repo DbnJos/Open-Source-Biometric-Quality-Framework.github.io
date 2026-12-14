@@ -145,7 +145,7 @@ config:
 
 Coming soon 🚀
 
-- [x] Face image analysis module
+<!-- - [x] Face image analysis module
 - [x] Fingerprint image analysis module
 - [x] Iris image analysis module
 - [x] Speech audio file analysis module
@@ -166,7 +166,7 @@ Coming soon 🚀
 - [ ] Iris PAD detection
 - [ ] GPU acceleration
 
-[More](https://docs.openbq.io/roadmap)
+[More](https://docs.openbq.io/roadmap) -->
 
 ---
 
