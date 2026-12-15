@@ -651,19 +651,13 @@ OpenBQ is a tool, not a service: Biometix never receives or processes your data.
 - **Security and retention** of samples and result files
 - **Use of results**, including any decisions made from quality scores or estimated attributes
 
-### Applicable laws
-
-OpenBQ's local, transient design is intended to support deployers in meeting data protection laws such as:
-
-- Australia: *Privacy Act 1988* and the Australian Privacy Principles (APPs)
-- European Union: General Data Protection Regulation (GDPR) and the EU AI Act
-- India: Digital Personal Data Protection Act 2023
-
-Deployers should confirm which laws apply to their use. This page is not legal advice.
 
 ### Optional AI features (BQ Insights Desktop)
 
 The built-in AI assistant in bqInsights Desktop runs locally with [Ollama](https://ollama.com/) by default, so nothing leaves your computer. If you choose OpenAI or Claude as the AI provider instead, any data you send to the assistant is processed by that provider under its own terms. If you don't need AI features, you can leave them switched off.
+
+{: .warning }
+> **External AI providers send your data outside your systems.** If you choose OpenAI or Claude as the AI provider, anything you send to the assistant, including quality results, file names and estimated attributes, leaves your infrastructure and is processed by that provider under its own terms. Don't use an external provider for data you aren't permitted to share with a third party. Use the local Ollama option instead.
 
 ### This documentation website
 
