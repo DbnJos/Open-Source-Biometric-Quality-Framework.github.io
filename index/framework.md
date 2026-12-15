@@ -542,7 +542,7 @@ OpenBQ integrates with identity platforms such as [MOSIP](https://www.mosip.io/)
 
 ## Privacy and data handling
 
-OpenBQ processes samples locally and does not send biometric data to Biometix. For what data is processed, the optional network connections and the responsibilities of deployers, see [Privacy & Data Handling](/privacy/).
+OpenBQ processes samples locally and does not send biometric data to Biometix.
 
 ## Known limitations
 
@@ -550,7 +550,7 @@ OpenBQ processes samples locally and does not send biometric data to Biometix. F
 - **Validity:** a quality score predicts how useful a sample is likely to be for matching, but it is not a guarantee of match performance.
 - **Modality-specific factors:** fingerprint quality is affected by skin condition, age and sensor type. Face quality is affected by lighting, pose, exposure and occlusion such as headwear or glasses. Iris quality is affected by focus, eyelid occlusion and contact lenses. Voice quality is affected by background noise, microphones and language.
 - **Technical limits:** see [Limitations](/cookbook/limitation.html) for processing limits such as memory use and iris image resizing.
-- **Speech models:** the pretrained NISQA speech-quality model weights are licensed for non-commercial use only. See [Licensing & Dependencies](/licensing/).
+- **Speech models:** the pretrained NISQA speech-quality model weights are licensed for non-commercial use only.
 
 ## Reporting concerns
 

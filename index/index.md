@@ -111,7 +111,6 @@ config:
     [![GitHub last commit](https://img.shields.io/github/last-commit/Open-Source-Biometric-Quality-Framework/bqConnect-CLI)](https://github.com/Open-Source-Biometric-Quality-Framework/bqConnect-CLI)
     [![GitHub Issues or Pull Requests](https://img.shields.io/github/issues-raw/Open-Source-Biometric-Quality-Framework/bqConnect-CLI)](https://github.com/Open-Source-Biometric-Quality-Framework/bqConnect-CLI/issues)
     [![GitHub commit activity](https://img.shields.io/github/commit-activity/m/Open-Source-Biometric-Quality-Framework/bqConnect-CLI)](https://github.com/Open-Source-Biometric-Quality-Framework/bqConnect-CLI)
-    [![GitHub License](https://img.shields.io/github/license/Open-Source-Biometric-Quality-Framework/bqConnect-CLI)](https://github.com/Open-Source-Biometric-Quality-Framework/bqConnect-CLI#Apache-2.0-1-ov-file)
     [![PyPI - Version](https://img.shields.io/pypi/v/openbq)](https://pypi.python.org/pypi/openbq)
     [![PyPI - Downloads](https://img.shields.io/pypi/dm/openbq)](https://pypi.python.org/pypi/openbq)
     [![PyPI - Format](https://img.shields.io/pypi/format/openbq)](https://pypi.python.org/pypi/openbq)
