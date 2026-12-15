@@ -540,10 +540,6 @@ OpenBQ integrates with identity platforms such as [MOSIP](https://www.mosip.io/)
 - **Use the platform's exception process:** MOSIP's [Inclusion principle](https://docs.mosip.io/1.2.0/readme/principles/inclusion) marks a modality as an exception and captures a photograph as evidence when biometrics cannot be collected. OpenBQ quality checks should lead into that process, never block registration.
 - **Configure thresholds per deployment:** registration-centre thresholds should be set and tested for the local population and devices, following commitment 1, rather than copied from another country or programme.
 
-## Privacy and data handling
-
-OpenBQ processes samples locally and does not send biometric data to Biometix.
-
 ## Known limitations
 
 - **Calibration:** quality algorithms are calibrated on specific datasets and may not reflect every population, device or environment. NFIQ 2, OFIQ and BIQT each document their own scope and limitations.
@@ -570,13 +566,13 @@ We review reports and use them to improve the software, its documentation and th
 
 *This page is guidance and does not constitute legal advice. Deployers should seek their own legal advice on the laws that apply to them.*
 
-### Privacy and Data Handling
+## Privacy and Data Handling
 
 OpenBQ is built on privacy-by-design principles: biometric data stays on infrastructure you control, is processed only for as long as a run takes, and is never sent to Biometix or any third party. This page explains how OpenBQ handles data, what its outputs contain, and what deployers are responsible for.
 
----
+> BQ Insights Desktop are excluded.
 
-#### How OpenBQ handles data
+### How OpenBQ handles data
 
 - **Runs locally.** All processing happens in a Docker container on your own machine or server. OpenBQ does not upload biometric samples or results anywhere, and collects no telemetry.
 - **Transient processing.** Samples are read from the folder you mount and assessed inside the container. Any temporary working copies are deleted when the run finishes, and the container is removed when it exits.
@@ -606,7 +602,7 @@ flowchart LR
     host -. "nothing sent" .-x ext
 ```
 
-#### What the outputs contain
+### What the outputs contain
 
 Results are quality metrics, not biometric samples. However, some output can still be personal information:
 
@@ -621,7 +617,7 @@ Store and share result files with the same care as the samples themselves.
 {: .note }
 > Estimated attributes are provided to help assess quality and capture conditions across a dataset (for example, checking whether quality differs between groups). They are estimates, not ground truth, and must not be used to identify or profile individuals.
 
-#### Use pseudonymous file names
+### Use pseudonymous file names
 
 Because results record the path to each sample, the safest approach is to remove identifying details from file names **before** running OpenBQ:
 
@@ -632,7 +628,7 @@ Because results record the path to each sample, the safest approach is to remove
 Results can still be matched back to individuals when needed, using the mapping file, while the result files themselves contain no names or ID numbers.
 
 
-#### Configuration and models
+### Configuration and models
 
 Apart from your samples, OpenBQ uses only files bundled in its Docker image. None of these contain personal information, and OpenBQ downloads nothing at runtime.
 
@@ -645,7 +641,7 @@ Apart from your samples, OpenBQ uses only files bundled in its Docker image. Non
 | Built-in thresholds | Fixed values in the code, e.g. face detection confidence (0.7) | No |
 | Your command-line settings | `--query`, `--config`, `--type` and other options | Only what you enter; used for that run and not stored |
 
-#### Deployer responsibilities
+### Deployer responsibilities
 
 OpenBQ is a tool, not a service: Biometix never receives or processes your data. The organisation that deploys OpenBQ is the data controller and keeps full ownership, control and responsibility for compliance, including:
 
@@ -655,7 +651,7 @@ OpenBQ is a tool, not a service: Biometix never receives or processes your data.
 - **Security and retention** of samples and result files
 - **Use of results**, including any decisions made from quality scores or estimated attributes
 
-#### Applicable laws
+### Applicable laws
 
 OpenBQ's local, transient design is intended to support deployers in meeting data protection laws such as:
 
@@ -665,10 +661,30 @@ OpenBQ's local, transient design is intended to support deployers in meeting dat
 
 Deployers should confirm which laws apply to their use. This page is not legal advice.
 
-#### Optional AI features (BQ Insights Desktop)
+### Optional AI features (BQ Insights Desktop)
 
 The built-in AI assistant in bqInsights Desktop runs locally with [Ollama](https://ollama.com/) by default, so nothing leaves your computer. If you choose OpenAI or Claude as the AI provider instead, any data you send to the assistant is processed by that provider under its own terms. If you don't need AI features, you can leave them switched off.
 
-#### This documentation website
+### This documentation website
 
 docs.openbq.io uses Google Analytics, with IP anonymisation enabled, to understand how the documentation is used. It does not collect biometric data. You can opt out with your browser's privacy settings or the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+
+## Licensing
+
+OpenBQ licensed under the Mozilla Public License 2.0
+
+Permissions of this weak copyleft license are conditioned on making available source code of licensed files and modifications of those files under the same license (or in certain cases, one of the GNU licenses). Copyright and license notices must be preserved. Contributors provide an express grant of patent rights. However, a larger work using the licensed work may be distributed under different terms and without source code for files added in the larger work.
+
+### Sample Testing Data
+
+#### Face Sample Image
+
+- Labeled Faces in the Wild: A Database for Studying Face Recognition in Unconstrained Environments. Gary B. Huang, Manu Ramesh, Tamara Berg, and Erik Learned-Miller. University of Massachusetts, Amherst, Technical Report 07-49, October, 2007.
+
+#### Fingerprint Sample Image
+
+- https://nigos.nist.gov/datasets/nfiq2_conformance/
+
+#### Iris Sample Image
+
+- https://www.kaggle.com/datasets/naureenmohammad/mmu-iris-dataset
