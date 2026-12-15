@@ -31,6 +31,11 @@ theme: just-the-docs
 
 last_modified_date: true
 
+callouts:
+  warning:
+    title: Warning
+    color: red
+
 # Google Analytics Tracking
 ga_tracking: G-W6PDLQ5L5Q
 ga_tracking_anonymize_ip: true # Use GDPR compliant Google Analytics settings (true/nil by default)
