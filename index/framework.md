@@ -82,7 +82,7 @@ graph LR
 
 + It is distributed as Docker container with a Python helper CLI frontend application.
 
-### BQ Insights Desktop
+### BQ Insights Desktop (Beta)
 
 BQInsights provide a desktop GUI to the CLI tool above.
 
@@ -473,7 +473,7 @@ How Open**BQ** should be used, and how it handles biometric data.
 
 ### Responsible Use
 
-OpenBQ measures the quality of biometric samples: face, fingerprint, iris and voice. Its scores are used to give feedback at capture time, to evaluate devices and algorithms, to curate datasets and to monitor live systems. Used carelessly, the same scores can lead to people being turned away, or to some groups being treated less fairly than others.
+OpenBQ assesses the quality of biometric samples: face, fingerprint, iris and voice. Its outputs can be used to provide quality information about a single biometric capture, biometric datasets, and biometric capture devices and algorithms, as well as to monitor biometric quality across systems. If used carelessly, these outputs can lead to people being turned away or to some groups being treated less fairly than others.
 
 This page sets out how OpenBQ is intended to be used and what we expect of anyone who deploys it, whatever the setting.
 
@@ -481,25 +481,25 @@ This page sets out how OpenBQ is intended to be used and what we expect of anyon
 
 | OpenBQ is | OpenBQ is not |
 |---|---|
-| A tool for measuring sample quality and giving capture feedback | An identification, matching or verification system |
-| A way to benchmark sensors, algorithms, operators, sites and datasets | A tool for deciding whether a person is entitled to access, a service or a benefit |
+| A tool for measuring sample quality and providing quality outputs (scores) | An identification, matching or verification system |
+| A way to benchmark sensors, algorithms, operators, sites and datasets | A tool for deciding whether a person can access a service or a benefit |
 | A source of evidence for improving capture processes and data | A tool for surveillance, profiling or inferring personal characteristics |
 
 A quality score describes a **sample**, not a **person**. A low score means that a particular capture may be harder to use. It says nothing about the person's identity, entitlement or trustworthiness.
 
 #### Where OpenBQ can be used
 
-The principles on this page apply to every use. Each setting adds its own considerations.
+Example uses cases list below. Each setting adds its own considerations.
 
 | Use case | Typical use of OpenBQ | What to watch for |
 |---|---|---|
-| **Research and dataset curation** | Profiling datasets, filtering samples, building balanced test sets | Filtering out low-quality samples can quietly remove whole groups of people. Check the demographic balance before and after filtering. |
-| **Sensor and device evaluation** | Comparing capture devices, procurement testing, conformance checks | Test with a varied group of people, not only staff or volunteers who are easy to capture. |
+| **Research and dataset curation** | Assessing datasets, filtering samples, building balanced test sets | Filtering out low-quality samples can quietly remove whole groups of people. Check the demographic balance before and after filtering. |
+| **Sensor and device evaluation** | Comparing biometric quality of capture devices, procurement testing, conformance checks | Test with a varied group of people, not only with staff or volunteers, whose captures tend to be straightforward. |
 | **Algorithm benchmarking** | Measuring how quality affects matching performance, comparing quality algorithms | Report results by group as well as overall, and say which datasets were used. |
-| **Operational monitoring** | Quality dashboards for sites, operators and devices over time | Use quality trends to improve equipment and training, not to penalise individual operators. |
-| **Enrolment and capture systems** | Real-time feedback during capture (identity, civil registration, health, social protection, border, workforce or access control) | People must not be refused because of a score. See the three commitments below and the section on identity systems. |
+| **Operational monitoring** | Quality dashboards for sites, devices and workflows over time | Use quality trends to improve equipment, workflow and training. |
+| **Enrolment and capture systems** | Quality checks alongside enrolment and capture processes (identity, civil registration, health, social protection, border, workforce or access control) | People must not be refused because of a score. See the three commitments below and the section on identity systems. |
 
-#### Our three commitments
+#### Three commitments for responsible use
 
 ##### 1. Test thresholds across groups
 
@@ -518,14 +518,14 @@ OpenBQ reports and BQInsights distributions can be used to carry out this analys
 
 A quality score should support human judgement, not replace it.
 
-- **Guide recapture:** when a sample scores low, show the operator why (for example, poor focus, low contrast or pose) and allow a recapture.
-- **Limit retries:** set a reasonable number of recapture attempts so people are not kept in a loop.
+- **Guide recapture:** if a sample scores low, show the operator why (for example, poor focus, low contrast or off centre pose) as soon as the assessment is available, i.e.,  during the session where the deployment supports it, or in post-session review where it does not, and allow a recapture.
+- **Limit retries:** set a reasonable number of recapture attempts, typically two or three, so people are not kept in a loop.
 - **Allow review and override:** an operator, supervisor or analyst should be able to accept the best available sample, or overrule an automated filtering decision, and record a reason.
 - **Keep an audit trail:** log overrides and exceptions so that patterns can be reviewed, and so that people are supported rather than penalised for using them.
 
 ##### 3. Don't auto-exclude
 
-No one should be refused enrolment, access or a service, or left out of a dataset or evaluation without review, because OpenBQ returned a low quality score.
+No one should be refused enrolment, access or a service, or left out of a dataset or evaluation, on the basis of a low quality score without review.
 
 - **Use exception handling:** where a biometric cannot be captured, or cannot be captured to the usual quality, record it as an exception and continue.
 - **Offer another modality:** if one modality is unusable, for example fingerprints for a person with worn or missing fingers, use another such as face or iris.
@@ -534,17 +534,17 @@ No one should be refused enrolment, access or a service, or left out of a datase
 
 #### Using OpenBQ with identity systems
 
-OpenBQ integrates with identity platforms such as [MOSIP](https://www.mosip.io/), where it checks sample quality during registration. Identity systems have particularly high stakes, because exclusion from an ID can mean exclusion from healthcare, education, banking and voting. When OpenBQ is used in this setting:
+OpenBQ is built to enable integration with any identity system. Identity systems have particularly high stakes, because digital exclusion can mean exclusion from healthcare, education, banking and voting. When OpenBQ is used in this setting:
 
 - **Follow the ID4D Principles:** the World Bank [Principles on Identification for Sustainable Development](https://id4d.worldbank.org/guide/1-principles) call for coverage that reaches everyone without discrimination and for lowering barriers to access.
-- **Use the platform's exception process:** MOSIP's [Inclusion principle](https://docs.mosip.io/1.2.0/readme/principles/inclusion) marks a modality as an exception and captures a photograph as evidence when biometrics cannot be collected. OpenBQ quality checks should lead into that process, never block registration.
+- **Use the platform's exception process:** For example, MOSIP’s Inclusion principle marks a modality as an exception and captures a photograph as evidence when biometrics cannot be collected. OpenBQ quality checks should lead into that process, never block registration.
 - **Configure thresholds per deployment:** registration-centre thresholds should be set and tested for the local population and devices, following commitment 1, rather than copied from another country or programme.
 
 ## Known limitations
 
 - **Calibration:** quality algorithms are calibrated on specific datasets and may not reflect every population, device or environment. NFIQ 2, OFIQ and BIQT each document their own scope and limitations.
 - **Validity:** a quality score predicts how useful a sample is likely to be for matching, but it is not a guarantee of match performance.
-- **Modality-specific factors:** fingerprint quality is affected by skin condition, age and sensor type. Face quality is affected by lighting, pose, exposure and occlusion such as headwear or glasses. Iris quality is affected by focus, eyelid occlusion and contact lenses. Voice quality is affected by background noise, microphones and language.
+- **Modality-specific factors:** Modality quality can be affected by various factors. For example: fingerprint quality – by skin condition, age and sensor type. Face quality - by lighting, pose, exposure and occlusion such as headwear or glasses. Iris quality - by focus, eyelid occlusion and contact lenses. Voice quality - background noise, microphones and language.
 - **Technical limits:** see [Limitations](/cookbook/limitation.html) for processing limits such as memory use and iris image resizing.
 - **Speech models:** the pretrained NISQA speech-quality model weights are licensed for non-commercial use only.
 
@@ -564,13 +564,11 @@ We review reports and use them to improve the software, its documentation and th
 - World Bank ID4D, [Principles on Identification for Sustainable Development](https://id4d.worldbank.org/guide/1-principles)
 - MOSIP, [Inclusion](https://docs.mosip.io/1.2.0/readme/principles/inclusion)
 
-*This page is guidance and does not constitute legal advice. Deployers should seek their own legal advice on the laws that apply to them.*
-
 ## Privacy and Data Handling
 
 OpenBQ is built on privacy-by-design principles: biometric data stays on infrastructure you control, is processed only for as long as a run takes, and is never sent to Biometix or any third party. This page explains how OpenBQ handles data, what its outputs contain, and what deployers are responsible for.
 
-> BQ Insights Desktop are excluded.
+> BQInsights Desktop (Beta) is covered separately below.
 
 ### How OpenBQ handles data
 
@@ -608,7 +606,7 @@ Results are quality metrics, not biometric samples. However, some output can sti
 
 | Output | Why it may be personal information |
 |---|---|
-| `file` column (every modality) | The path to each sample. File names often contain names, ID numbers or dates of birth. |
+| `file` column (every modality) | The path to each sample. File names may contain biographic information or ID numbers. |
 | Face attributes (OBQE engine) | Estimated `age`, `gender`, `ethnicity`, `emotion` and `headgear_detection`. Linked to a sample, these may be sensitive personal information. |
 | Reports and data tables | Built from the results CSV, so they contain the same information, and the data table links back to each sample. |
 
@@ -657,17 +655,17 @@ OpenBQ is a tool, not a service: Biometix never receives or processes your data.
 The built-in AI assistant in bqInsights Desktop runs locally with [Ollama](https://ollama.com/) by default, so nothing leaves your computer. If you choose OpenAI or Claude as the AI provider instead, any data you send to the assistant is processed by that provider under its own terms. If you don't need AI features, you can leave them switched off.
 
 {: .warning }
-> **External AI providers send your data outside your systems.** If you choose OpenAI or Claude as the AI provider, anything you send to the assistant, including quality results, file names and estimated attributes, leaves your infrastructure and is processed by that provider under its own terms. Don't use an external provider for data you aren't permitted to share with a third party. Use the local Ollama option instead.
-
-### This documentation website
-
-docs.openbq.io uses Google Analytics, with IP anonymisation enabled, to understand how the documentation is used. It does not collect biometric data. You can opt out with your browser's privacy settings or the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+> **External AI providers send your data outside your systems.** If you choose OpenAI or Claude as the AI provider, anything you send to the assistant, including quality results, file names and estimated attributes, leaves your infrastructure and is processed by that provider under its own terms. Do not use an external provider for data you aren't permitted to share with a third party. Use the local Ollama option instead.
 
 ## Licensing
 
 OpenBQ licensed under the Mozilla Public License 2.0
 
 Permissions of this weak copyleft license are conditioned on making available source code of licensed files and modifications of those files under the same license (or in certain cases, one of the GNU licenses). Copyright and license notices must be preserved. Contributors provide an express grant of patent rights. However, a larger work using the licensed work may be distributed under different terms and without source code for files added in the larger work.
+
+<sub>Credit: [Mozilla Public License 2.0](https://choosealicense.com/licenses/mpl-2.0/) via [choosealicense.com](https://choosealicense.com), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).</sub>
+
+---
 
 ### Sample Testing Data
 
@@ -686,3 +684,5 @@ Permissions of this weak copyleft license are conditioned on making available so
 #### Speech Sample File
 
 - https://www.americanrhetoric.com/speeches/joebidenafghanistanwithdrawal.htm
+
+*This page is guidance only and does not constitute legal advice. Deployers of OpenBQ should seek their own legal advice on the laws that apply to them.*

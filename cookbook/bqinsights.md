@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Desktop App
+title: Desktop App (Beta)
 parent: Cookbooks
 nav_order: 2
 ---
@@ -124,12 +124,9 @@ In terms of AI model selection, have a look at spec of your computer, select a A
 
 | Model | Size |
 | --- | --- |
-| gemma4:12b | 7.6GB |
-| qwen3.8:27b | 18GB |
-| gemma4:31b | 20GB |
+| qwen4:35b-a3b-dflash2-nvfp4 | 37GB |
 | Qwen3.8-Flash-Next-GGUF, 4-bit | 111GB |
 | GLM-5.3-Flash-GGUF, 4-bit | 200GB |
-| DeepSeek-V4.1-Flash-1017-GGUF, 4-bit | 501GB |
 | Muse-Spark-Open-816B-A42B-GGUF, 4-bit | 506GB | 
 
 ### Performance Esimation

@@ -64,7 +64,7 @@ Ollama is required to use the built-in AI assistant. It runs an AI model entirel
 3. Once installed, open a terminal and run:
 
 ```sh
-ollama pull llama3.1
+ollama pull gemma4
 ```
 
 > You could download the model in the GUI as well.
@@ -85,7 +85,7 @@ docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ol
 
 ```sh
 # Pull model
-curl http://localhost:11434/api/pull -d '{"model": "deepseek-r1:1.5b"}'
+curl http://localhost:11434/api/pull -d '{"model": "gemma4:e4b"}'
 ```
 
 ---

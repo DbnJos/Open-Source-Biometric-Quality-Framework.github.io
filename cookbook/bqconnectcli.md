@@ -153,7 +153,7 @@ openbq --mode face --input data/input/ --engine ofiq
 
 ### Fusion Engine Mode
 
-Specify `fusion` as the engine will give you combined output from both BQAT and OFIQ:
+Specify `fusion` as the engine will give you combined output from both OBQE and OFIQ:
 
 ``` sh
 openbq --mode face --input data/input/ --engine fusion
