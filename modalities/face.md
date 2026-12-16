@@ -23,11 +23,7 @@ The face image assessment module provides metrics including head pose, smile det
 
 Face image quality issues to investigate:
 
-![Examples of face image quality variation: good quality, poor lighting, expression, glare on glasses, pose, low resolution](../assets/images/face_example.jpeg)
-*(Source: synthetic media, 2026)*
-
-{: .note }
-> Synthetic images and media are used for illustration purposes as well as for privacy and security reasons. They do not depict real people, events, or data.
+![face_example](../assets/images/face_example.png)
 
 ***
 

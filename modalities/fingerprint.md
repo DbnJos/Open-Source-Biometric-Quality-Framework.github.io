@@ -22,11 +22,7 @@ The engine for the analysis of fingerprints is based on NIST/NFIQ2 quality featu
 
 ## Examples of Fingerprint quality variation
 
-![Examples of fingerprint quality variation: clear impression, light contact, heavy pressure, excess moisture, skewed swipe, off-center crop](../assets/images/finger_example.jpeg)
-*(Source: synthetic media, 2026)*
-
-{: .note }
-> Synthetic images and media are used for illustration purposes as well as for privacy and security reasons. They do not depict real people, events, or data.
+![finger_example](../assets/images/finger_example.png)
 
 ***
 
@@ -63,3 +59,4 @@ __Fingerprint__:
 | image_height                        | Height of the input in pixels |
 
 > [NIST Interagency Report](https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8382.pdf)
+
