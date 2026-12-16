@@ -22,7 +22,7 @@ The iris sample assessment module provides various quality attributes, features,
 
 ## Examples of Iris quality variation
 
-![Examples of iris quality variation: clear iris, motion blur, eyelid occlusion, pupil dilation](../assets/images/iris_example.png)
+![Examples of iris quality variation: clear iris, motion blur, eyelid occlusion, pupil dilation](../assets/images/iris_example.jpg)
 *(Source: synthetic media, 2026)*
 
 {: .note }
