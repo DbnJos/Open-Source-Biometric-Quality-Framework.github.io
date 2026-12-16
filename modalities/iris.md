@@ -22,7 +22,11 @@ The iris sample assessment module provides various quality attributes, features,
 
 ## Examples of Iris quality variation
 
-![iris_example](../assets/images/iris_example.png)
+![Examples of iris quality variation: clear iris, motion blur, eyelid occlusion, pupil dilation](../assets/images/iris_example.jpg)
+*(Source: synthetic media, 2026)*
+
+{: .note }
+> Synthetic images and media are used for illustration purposes as well as for privacy and security reasons. They do not depict real people, events, or data.
 
 ***
 
