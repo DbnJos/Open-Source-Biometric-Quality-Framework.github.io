@@ -317,9 +317,9 @@ openbq --tag ghcr.io/open-source-biometric-quality-framework/bqcore-service:v1.0
 
 ![Screenshot](../assets/images/iris-interaction.png)
 
-### Filter for Outliers
+<!-- ### Filter for Outliers
 
-![Screenshot](../assets/images/outlier-detect.gif)
+![Screenshot](../assets/images/outlier-detect.gif) -->
 
 ### Tabulation of Outliers
 
