@@ -5,21 +5,13 @@ nav_order: 1
 permalink: /
 ---
 
-This website uses Google Analytics to understand how the documentation is used. It collects anonymous usage data only, not biometric data.
-{: .note }
-
-You can opt out with your browser's privacy settings or the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
-{: .fs-3 .text-grey-dk-000 }
-
----
-
 _Latest News_
 
 {: .highlight }
->  Open**BQ** CLI [v0.1.3](https://pypi.org/project/openbq/) released!🎉
+>  BQConnect CLI [v0.2.1](https://pypi.org/project/openbq/) released!🎉
 
 {: .highlight }
->  BQInsights Desktop [v0.1.11](https://github.com/Open-Source-Biometric-Quality-Framework/bqInsights/releases) released!🎉
+>  BQInsights Desktop [v0.1.12](https://github.com/Open-Source-Biometric-Quality-Framework/bqInsights/releases) released!🎉
 
 
 ---
