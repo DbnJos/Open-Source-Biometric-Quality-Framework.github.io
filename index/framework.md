@@ -677,8 +677,12 @@ Permissions of this weak copyleft license are conditioned on making available so
 
 #### Fingerprint Sample Image
 
-- https://nigos.nist.gov/datasets/nfiq2_conformance/
+- Cappelli, R., Maio, D., and Maltoni, D. SFinGe: An Approach to Synthetic Fingerprint Generation, International Workshop on Biometric Technologies, 2004. (Demo software available at http://biolab.csr.unibo.it/research.asp?organize=Activities&select=&selObj=12&pathSubj=111%7C%7C12& ).
 
 #### Iris Sample Image
 
 - https://www.kaggle.com/datasets/naureenmohammad/mmu-iris-dataset
+
+#### Speech Sample File
+
+- https://www.americanrhetoric.com/speeches/joebidenafghanistanwithdrawal.htm
