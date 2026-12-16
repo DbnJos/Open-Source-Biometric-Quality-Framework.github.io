@@ -153,7 +153,7 @@ openbq --mode face --input data/input/ --engine ofiq
 
 ### Fusion Engine Mode
 
-Specify `fusion` as the engine will give you combined output from both BQAT and OFIQ:
+Specify `fusion` as the engine will give you combined output from both OBQE and OFIQ:
 
 ``` sh
 openbq --mode face --input data/input/ --engine fusion
@@ -322,10 +322,6 @@ openbq --tag ghcr.io/open-source-biometric-quality-framework/bqcore-service:v1.0
 #### Cross Analysis 
 
 ![Screenshot](../assets/images/iris-interaction.png)
-
-### Filter for Outliers
-
-![Screenshot](../assets/images/outlier-detect.gif)
 
 ### Tabulation of Outliers
 
