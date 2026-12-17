@@ -1,11 +1,11 @@
 ---
 layout: default
-title: BQInsights Desktop
+title: BQInsights Desktop (Beta)
 parent: Getting Started
 nav_order: 2
 ---
 
-# BQInsights Desktop
+# BQInsights Desktop (Beta)
 
 ---
 
@@ -24,9 +24,9 @@ nav_order: 2
 > Join and share your feedback and ideas at our GitHub [discussion board](https://github.com/Open-Source-Biometric-Quality-Framework/bqInsights/discussions).
 
 {: .highlight }
-> 🖥️ **BQInsights Desktop** is a local desktop application for biometric quality assessment — no data is ever sent to the internet.
+> 🖥️ **BQInsights Desktop (Beta)** is a local desktop application for biometric quality assessment — no data is ever sent to the internet.
 
-## What is BQInsights desktop?
+## What is BQInsights desktop (Beta)?
 
 BQInsights desktop allows you to analyse a collection of biometric files — such as face images, fingerprints, iris scans, or voice recordings — and understand their quality. It produces visual charts and metrics that help you identify low-quality samples, spot systematic capture problems, and assess the overall health of your dataset.
 

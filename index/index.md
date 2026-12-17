@@ -11,7 +11,7 @@ _Latest News_
 >  BQConnect CLI [v0.2.1](https://pypi.org/project/openbq/) released!🎉
 
 {: .highlight }
->  BQInsights Desktop [v0.1.12](https://github.com/Open-Source-Biometric-Quality-Framework/bqInsights/releases) released!🎉
+>  BQInsights Desktop (Beta) [v0.1.12](https://github.com/Open-Source-Biometric-Quality-Framework/bqInsights/releases) released!🎉
 
 
 ---

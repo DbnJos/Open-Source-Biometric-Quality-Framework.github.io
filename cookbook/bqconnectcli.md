@@ -323,10 +323,6 @@ openbq --tag ghcr.io/open-source-biometric-quality-framework/bqcore-service:v1.0
 
 ![Screenshot](../assets/images/iris-interaction.png)
 
-### Filter for Outliers
-
-![Screenshot](../assets/images/outlier-detect.gif)
-
 ### Tabulation of Outliers
 
 You can click on it to view the origin file (need to be open in the working directory):

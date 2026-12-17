@@ -225,7 +225,7 @@ Test Platform 2: 14 cores, arm64, 64 GB macOS, 15.6.1.
 | BIQT | 84485d5 |
 | NISQA | fe84f0f |
 
-### BQ Insights Desktop
+### BQ Insights Desktop (Beta)
 
 | Name | Version |
 | --- | --- |
@@ -525,7 +525,7 @@ A quality score should support human judgement, not replace it.
 
 ##### 3. Don't auto-exclude
 
-No one should be refused enrolment, access or a service, or left out of a dataset or evaluation, on the basis of a low quality score without review.
+No one should be refused enrolment, access or a service, or left out of a dataset or evaluation, on the basis of a low biometric quality score.
 
 - **Use exception handling:** where a biometric cannot be captured, or cannot be captured to the usual quality, record it as an exception and continue.
 - **Offer another modality:** if one modality is unusable, for example fingerprints for a person with worn or missing fingers, use another such as face or iris.
@@ -534,10 +534,10 @@ No one should be refused enrolment, access or a service, or left out of a datase
 
 #### Using OpenBQ with identity systems
 
-OpenBQ is built to enable integration with any identity system. Identity systems have particularly high stakes, because digital exclusion can mean exclusion from healthcare, education, banking and voting. When OpenBQ is used in this setting:
+OpenBQ is built to enable integration with any identity system. Identity systems have particularly high stakes, because digital exclusion can mean exclusion from services such as healthcare, education, banking or voting. When OpenBQ is used in this setting: 
 
 - **Follow the ID4D Principles:** the World Bank [Principles on Identification for Sustainable Development](https://id4d.worldbank.org/guide/1-principles) call for coverage that reaches everyone without discrimination and for lowering barriers to access.
-- **Use the platform's exception process:** For example, MOSIP’s Inclusion principle marks a modality as an exception and captures a photograph as evidence when biometrics cannot be collected. OpenBQ quality checks should lead into that process, never block registration.
+- **Use the platform's exception process:** For example, MOSIP’s [Inclusion principle](https://docs.mosip.io/1.2.0/readme/principles/inclusion) marks a modality as an exception and captures a photograph as evidence when biometrics cannot be collected. OpenBQ quality checks should lead into like processes, and never block registration.
 - **Configure thresholds per deployment:** registration-centre thresholds should be set and tested for the local population and devices, following commitment 1, rather than copied from another country or programme.
 
 ## Known limitations
@@ -685,4 +685,5 @@ Permissions of this weak copyleft license are conditioned on making available so
 
 - https://www.americanrhetoric.com/speeches/joebidenafghanistanwithdrawal.htm
 
-*This page is guidance only and does not constitute legal advice. Deployers of OpenBQ should seek their own legal advice on the laws that apply to them.*
+{: .disclaimer }
+This page is guidance only and does not constitute legal advice. Deployers of OpenBQ should seek their own legal advice on the laws that apply to them.

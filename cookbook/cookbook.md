@@ -18,7 +18,7 @@ For users preferring a scriptable interface, our Command Line Interface (CLI) to
 * Multi-core processing enabled
 * Simple integration into existing scripts or workflows
 
-## [BQInsights](https://docs.openbq.io/cookbook/bqinsights.html)
+## [BQInsights (Beta)](https://docs.openbq.io/cookbook/bqinsights.html)
 
 BQInsights desktop app provides a user-friendly graphical interface for the CLI.
 
