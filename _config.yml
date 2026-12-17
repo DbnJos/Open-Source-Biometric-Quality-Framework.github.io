@@ -38,6 +38,9 @@ callouts:
   note:
     title: Note
     color: blue
+  disclaimer:
+    title: Disclaimer
+    color: yellow
 
 # Google Analytics Tracking
 ga_tracking: G-W6PDLQ5L5Q
